@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Beautiful Girl ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: black;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin-top: 40px;
+            font-size: 45px;
+            text-shadow: 0 0 15px #ff4d6d;
+        }
+
+        #slideshow {
+            width: 80%;
+            max-width: 450px;
+            height: 550px;
+            margin: 20px auto;
+            border-radius: 20px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 30px #ff4d6d;
+            display: none;
+            transition: background-image 0.8s ease-in-out;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #startBtn { background-color: #ff4d6d; color: white; box-shadow: 0 0 20px #ff4d6d; }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #444; color: white; position: absolute; z-index: 10; }
+
+        #question { display: none; }
+
+        /* Heart Animation Styling */
+        .heart {
+            position: fixed;
+            top: -10%;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            z-index: 1000;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) translateX(20px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        <h1>Hey ntatso!! ❤️</h1>
+        <button id="startBtn" onclick="startExperience()">Click here my love ❤️</button>
+    </div>
+
+    <div id="slideshow"></div>
+
+    <div id="question">
+        <h1>Will you be my Valentine? 💘</h1>
+        <button id="yesBtn" onclick="yesAnswer()">YES 😍</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 😅</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+<script>
+    const images = [
+        "images/pic1.jpeg","images/pic2.jpeg","images/pic3.jpeg","images/pic4.jpeg",
+        "images/pic5.jpeg","images/pic6.jpeg","images/pic7.jpeg","images/pic8.jpeg",
+        "images/pic9.jpeg","images/pic10.jpeg","images/pic11.jpeg"
+    ];
+
+    let index = 0;
+    const slideshow = document.getElementById("slideshow");
+    const music = document.getElementById("bgMusic");
+
+    function changeImage() {
+        // Adding a random query string helps bypass some browser caching issues
+        slideshow.style.backgroundImage = `url('${images[index]}')`;
+        index = (index + 1) % images.length;
+    }
+
+    function startExperience() {
+        // Try to play music
+        music.play().catch(e => console.log("Audio play failed. Check file name."));
+        
+        document.getElementById("intro").style.display = "none";
+        slideshow.style.display = "block";
+        document.getElementById("question").style.display = "block";
+
+        changeImage();
+        setInterval(changeImage, 2500);
+    }
+
+    function moveNo() {
+        const btn = document.getElementById("noBtn");
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+        heart.style.opacity = Math.random();
+        document.body.appendChild(heart);
+
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+
+    function yesAnswer() {
+        // Clear the screen
+        document.body.innerHTML = `
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh;">
+                <h1 style="font-size: 60px; color: white; text-shadow: 0 0 20px #ff4d6d;">Yesss!!! ❤️</h1>
+                <p style="font-size: 25px;">I know I haven’t always been the person you deserved, and I will always be sorry for the hurt I caused.
+Through everything, you never stopped loving me — and because of you, I now understand what real love feels like. 🥹💘</p>
+            </div>
+        `;
+        // Start the heart rain
+        setInterval(createHeart, 300);
+    }
+</script>
+
+</body>
+</html>
